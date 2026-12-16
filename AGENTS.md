@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Blog posts live in `src/content/posts.ts` as structured blocks and are read only through its helpers; business contact details live in `src/content/site.ts`. Why: one source for lists, post pages and page metadata; move posts to the database once the collection grows beyond a handful.
