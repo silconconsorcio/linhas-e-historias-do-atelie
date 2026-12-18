@@ -10,8 +10,8 @@ const navLink =
 export function SiteHeader() {
   return (
     <header className="border-b border-dashed border-border bg-background">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-5 py-4 sm:px-8">
-        <Link to="/" className="flex min-w-0 items-center gap-3">
+      <div className="page flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
+        <Link to="/" className="flex min-w-0 flex-1 items-center gap-3">
           <BrandMark className="size-10 shrink-0" />
           <span className="min-w-0">
             <span className="block truncate font-display text-xl leading-tight font-semibold text-foreground">
@@ -22,13 +22,10 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
-        <Button asChild className="shrink-0 sm:order-3">
+        <Button asChild className="shrink-0 md:order-3">
           <Link to="/encomendas">Pedir orçamento</Link>
         </Button>
-        <nav
-          aria-label="Principal"
-          className="col-span-2 flex items-center gap-6 sm:order-2 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mr-40"
-        >
+        <nav aria-label="Principal" className="flex w-full items-center gap-6 md:order-2 md:w-auto">
           <Link to="/" activeOptions={{ exact: true }} className={navLink}>
             Blog
           </Link>

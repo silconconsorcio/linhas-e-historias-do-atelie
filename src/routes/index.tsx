@@ -1,3 +1,7 @@
+import { cn } from "@/lib/utils";
+import { PostMeta } from "@/components/post-meta";
+import { PageIntro } from "@/components/page-intro";
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PostCard } from "@/components/post-card";
@@ -15,21 +19,15 @@ export const Route = createFileRoute("/")({
     return typeof categoria === "string" && categoria !== "" ? { categoria } : {};
   },
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    meta: pageMeta(title, description),
   }),
   component: Index,
 });
 
 const chip =
   "rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary";
-const chipActive = "border-primary bg-primary text-primary-foreground hover:text-primary-foreground";
+const chipActive =
+  "border-primary bg-primary text-primary-foreground hover:text-primary-foreground";
 
 function Index() {
   const { categoria } = Route.useSearch();
@@ -41,17 +39,20 @@ function Index() {
   const listed = active ? posts.filter((post) => post.category === active) : others;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-8">
-      <section className="py-12 sm:py-16">
-        <p className="text-sm font-bold tracking-widest text-primary uppercase">Blog do ateliê</p>
-        <h1 className="mt-3 max-w-3xl text-4xl leading-tight font-semibold text-foreground sm:text-6xl">
-          Roupa que serve em você, <em className="text-primary">ponto por ponto</em>.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+    <div className="page">
+      <PageIntro
+        eyebrow="Blog do ateliê"
+        title={
+          <>
+            Roupa que serve em você, <em className="text-primary">ponto por ponto</em>.
+          </>
+        }
+      >
+        <p>
           Histórias da mesa de corte, guias de medidas e tecidos e tudo o que você precisa saber
           antes de encomendar uma peça sob medida ou trazer uma roupa para consertar.
         </p>
-      </section>
+      </PageIntro>
 
       {!active && featured ? (
         <section aria-label="Texto em destaque" className="grid gap-8 pb-14 md:grid-cols-5">
@@ -85,9 +86,7 @@ function Index() {
               </Link>
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{featured.excerpt}</p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              {featured.dateLabel} · {featured.minutes} min de leitura
-            </p>
+            <PostMeta post={featured} className="mt-4" />
           </div>
         </section>
       ) : null}
@@ -100,7 +99,13 @@ function Index() {
             {active ? active : "Últimos textos"}
           </h2>
           <nav aria-label="Assuntos" className="flex flex-wrap gap-2">
-            <Link to="/" search={{}} className={`${chip} ${active ? "" : chipActive}`}>
+            <Link
+              to="/"
+              search={{}}
+              className={cn(chip, !active && chipActive)}
+              activeOptions={{ exact: true }}
+              resetScroll={false}
+            >
               Todos
             </Link>
             {categories.map((category) => (
@@ -108,7 +113,8 @@ function Index() {
                 key={category}
                 to="/"
                 search={{ categoria: category }}
-                className={`${chip} ${active === category ? chipActive : ""}`}
+                className={cn(chip, active === category && chipActive)}
+                resetScroll={false}
               >
                 {category}
               </Link>

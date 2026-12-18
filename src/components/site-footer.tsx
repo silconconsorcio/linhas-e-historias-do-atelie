@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 export function SiteFooter() {
   return (
     <footer className="mt-20 bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-3">
+      <div className="page grid gap-10 py-12 md:grid-cols-3">
         <div>
           <p className="font-display text-2xl font-semibold">{site.name}</p>
           <p className="mt-1 text-sm opacity-80">{site.tagline}</p>
@@ -16,7 +16,12 @@ export function SiteFooter() {
           <p>{site.hours}</p>
           <p>
             WhatsApp:{" "}
-            <a href={site.whatsappUrl} className="underline underline-offset-4">
+            <a
+              href={site.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
               {site.whatsappLabel}
             </a>
           </p>
@@ -33,6 +38,10 @@ export function SiteFooter() {
             Encomendas e orçamentos
           </Link>
         </nav>
+      </div>
+      <div className="page flex items-center justify-between border-t border-ink-foreground/15 py-5 text-xs opacity-70">
+        <p>© 2026 {site.name}</p>
+        <p>Página criada por Copilot</p>
       </div>
     </footer>
   );

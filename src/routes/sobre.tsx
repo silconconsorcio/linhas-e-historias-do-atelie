@@ -1,3 +1,5 @@
+import { PageIntro } from "@/components/page-intro";
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { QuoteCta } from "@/components/quote-cta";
@@ -8,14 +10,7 @@ const description =
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    meta: pageMeta(title, description),
   }),
   component: Sobre,
 });
@@ -37,22 +32,18 @@ const services = [
 
 function Sobre() {
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-8">
-      <section className="max-w-3xl py-12 sm:py-16">
-        <p className="text-sm font-bold tracking-widest text-primary uppercase">Sobre o ateliê</p>
-        <h1 className="mt-3 text-4xl leading-tight font-semibold text-foreground sm:text-6xl">
-          Feito com calma, para durar.
-        </h1>
-        <p className="mt-6 text-lg leading-relaxed text-foreground">
+    <div className="page">
+      <PageIntro eyebrow="Sobre o ateliê" title="Feito com calma, para durar.">
+        <p>
           O Ateliê da Ana nasceu de uma ideia simples: roupa boa é a que serve em você. Aqui cada
           peça passa por conversa, medida e prova, e cada conserto é feito com o mesmo cuidado de
           uma peça nova.
         </p>
-        <p className="mt-4 text-lg leading-relaxed text-foreground">
+        <p>
           Neste blog, a Ana divide o que aprende todos os dias na mesa de corte: como escolher um
           tecido, quando vale a pena ajustar uma roupa e como cuidar do que você já tem.
         </p>
-      </section>
+      </PageIntro>
 
       <div className="stitch" />
 

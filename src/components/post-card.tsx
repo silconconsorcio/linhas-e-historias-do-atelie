@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { PostMeta } from "@/components/post-meta";
 import type { Post } from "@/content/posts";
 
 export function PostCard({ post }: { post: Post }) {
@@ -18,7 +19,7 @@ export function PostCard({ post }: { post: Post }) {
           loading="lazy"
           width={1536}
           height={1024}
-          className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="aspect-[3/2] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
       </Link>
       <p className="mt-4 text-xs font-bold tracking-widest text-primary uppercase">
@@ -34,9 +35,7 @@ export function PostCard({ post }: { post: Post }) {
         </Link>
       </h3>
       <p className="mt-2 text-base leading-relaxed text-muted-foreground">{post.excerpt}</p>
-      <p className="mt-3 text-sm text-muted-foreground">
-        {post.dateLabel} · {post.minutes} min de leitura
-      </p>
+      <PostMeta post={post} className="mt-auto pt-3" />
     </article>
   );
 }

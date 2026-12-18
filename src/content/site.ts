@@ -4,8 +4,8 @@ export const site = {
   name: "Ateliê da Ana",
   tagline: "Costuras sob medida e consertos",
   fullName: "Ateliê da Ana — Costuras sob Medida e Consertos",
-  whatsappUrl: "https://wa.me/5500000000000",
-  whatsappLabel: "(00) 00000-0000",
+  whatsappUrl: "https://wa.me/553391126329",
+  whatsappLabel: "(33) 91126-329",
   address: "[Endereço do ateliê]",
   hours: "[Dias e horários de atendimento]",
 } as const;

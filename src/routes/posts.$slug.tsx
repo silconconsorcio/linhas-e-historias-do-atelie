@@ -1,3 +1,5 @@
+import { PostMeta } from "@/components/post-meta";
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
@@ -14,20 +16,16 @@ export const Route = createFileRoute("/posts/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Texto não encontrado — Ateliê da Ana" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: "Texto não encontrado — Ateliê da Ana" },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const { post } = loaderData;
     const title = `${post.title} — Ateliê da Ana`;
     return {
-      meta: [
-        { title },
-        { name: "description", content: post.excerpt },
-        { property: "og:title", content: title },
-        { property: "og:description", content: post.excerpt },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
+      meta: pageMeta(title, post.excerpt, "article"),
     };
   },
   component: PostPage,
@@ -42,7 +40,10 @@ function PostNotFound() {
       <p className="mt-3 text-lg text-muted-foreground">
         Este texto não existe ou mudou de endereço.
       </p>
-      <Link to="/" className="mt-6 inline-block font-medium text-primary underline underline-offset-4">
+      <Link
+        to="/"
+        className="mt-6 inline-block font-medium text-primary underline underline-offset-4"
+      >
         Ver todos os textos
       </Link>
     </div>
@@ -54,7 +55,10 @@ function PostError({ error }: ErrorComponentProps) {
   return (
     <div className="mx-auto max-w-2xl px-5 py-24 text-center">
       <h1 className="text-4xl font-semibold text-foreground">Este texto não carregou</h1>
-      <Link to="/" className="mt-6 inline-block font-medium text-primary underline underline-offset-4">
+      <Link
+        to="/"
+        className="mt-6 inline-block font-medium text-primary underline underline-offset-4"
+      >
         Voltar ao blog
       </Link>
     </div>
@@ -63,7 +67,9 @@ function PostError({ error }: ErrorComponentProps) {
 
 function Block({ block }: { block: PostBlock }) {
   if (block.type === "h2") {
-    return <h2 className="mt-10 text-2xl font-semibold text-foreground sm:text-3xl">{block.text}</h2>;
+    return (
+      <h2 className="mt-10 text-2xl font-semibold text-foreground sm:text-3xl">{block.text}</h2>
+    );
   }
   if (block.type === "list") {
     return (
@@ -81,7 +87,7 @@ function PostPage() {
   const { post, related } = Route.useLoaderData();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <div className="page">
       <article className="mx-auto max-w-3xl pt-10 sm:pt-14">
         <Link
           to="/"
@@ -97,9 +103,7 @@ function PostPage() {
           {post.title}
         </h1>
         <p className="mt-4 text-xl leading-relaxed text-muted-foreground">{post.excerpt}</p>
-        <p className="mt-4 text-sm text-muted-foreground">
-          <time dateTime={post.date}>{post.dateLabel}</time> · {post.minutes} min de leitura
-        </p>
+        <PostMeta post={post} className="mt-4" />
         <img
           src={post.cover}
           alt={post.coverAlt}

@@ -1,3 +1,5 @@
+import { PageIntro } from "@/components/page-intro";
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 
@@ -10,14 +12,7 @@ const description =
 
 export const Route = createFileRoute("/encomendas")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    meta: pageMeta(title, description),
   }),
   component: Encomendas,
 });
@@ -43,23 +38,19 @@ const steps = [
 
 function Encomendas() {
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-8">
-      <section className="max-w-3xl py-12 sm:py-16">
-        <p className="text-sm font-bold tracking-widest text-primary uppercase">Encomendas</p>
-        <h1 className="mt-3 text-4xl leading-tight font-semibold text-foreground sm:text-6xl">
-          Peça seu orçamento.
-        </h1>
-        <p className="mt-6 text-lg leading-relaxed text-foreground">
+    <div className="page">
+      <PageIntro eyebrow="Encomendas" title="Peça seu orçamento.">
+        <p>
           Seja uma barra para fazer ou um vestido para criar do zero, o primeiro passo é o mesmo:
           uma conversa. O orçamento é sem compromisso.
         </p>
-        <Button asChild size="lg" className="mt-8">
+        <Button asChild size="lg" className="mt-4">
           <a href={site.whatsappUrl} target="_blank" rel="noreferrer">
             <MessageCircle aria-hidden="true" />
             Chamar no WhatsApp
           </a>
         </Button>
-      </section>
+      </PageIntro>
 
       <div className="stitch" />
 
@@ -67,7 +58,10 @@ function Encomendas() {
         <h2 className="text-3xl font-semibold text-foreground">Como funciona</h2>
         <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li key={step.name} className="rounded-md border border-border bg-card p-6 shadow-paper">
+            <li
+              key={step.name}
+              className="rounded-md border border-border bg-card p-6 shadow-paper"
+            >
               <p className="font-display text-4xl font-semibold text-primary">{index + 1}</p>
               <h3 className="mt-3 text-xl font-semibold text-foreground">{step.name}</h3>
               <p className="mt-2 text-base leading-relaxed text-muted-foreground">{step.text}</p>
